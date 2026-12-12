@@ -4,7 +4,7 @@ jobs:
   build:
     runs-on: macos-latest
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
     - name: Install Theos
       run: |
         brew install ldid xz
@@ -15,7 +15,7 @@ jobs:
         $HOME/theos/bin/logos.pl Tweak.xm > Tweak.mm
         xcrun -sdk iphoneos clang -arch arm64 -dynamiclib -o DshGoArmor.dylib Tweak.mm -framework Foundation -framework UIKit -I$HOME/theos/include
     - name: Upload Artifact
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: DshGoArmor-Dylib
         path: DshGoArmor.dylib
